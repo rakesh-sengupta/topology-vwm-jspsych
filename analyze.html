@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Topology-VWM: analysis</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; margin: 24px auto; max-width: 1200px; color: #222; padding: 0 16px; }
+    h1 { font-size: 24px; margin-bottom: 4px; } h2 { font-size: 18px; margin-top: 32px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+    .small { font-size: 13px; color: #555; }
+    #drop { border: 2px dashed #9aa; border-radius: 8px; padding: 28px; text-align: center; background: #f7f9fa; }
+    #drop.over { background: #e8f1f8; border-color: #2f6db5; }
+    .controls { margin: 14px 0; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+    button { font-size: 15px; padding: 7px 14px; cursor: pointer; } button:disabled { cursor: default; opacity: 0.5; }
+    .warn { background: #fff3cd; padding: 8px; margin-top: 8px; border-radius: 6px; font-size: 13px; }
+    .note { background: #eef4fb; border-left: 4px solid #2f6db5; padding: 10px 14px; margin-top: 18px; }
+    table.t { border-collapse: collapse; font-size: 13px; margin-top: 8px; width: 100%; }
+    table.t th, table.t td { border: 1px solid #ddd; padding: 4px 6px; text-align: left; vertical-align: top; }
+    table.t th { background: #f0f3f6; }
+    tr.excl td { color: #999; }
+    .figs { display: flex; flex-wrap: wrap; gap: 12px; } .fig { border: 1px solid #eee; }
+    .fb { margin-bottom: 10px; } #status { color: #2f6db5; }
+  </style>
+  <script src="js/stats.js"></script>
+  <script src="js/pipeline.js"></script>
+  <script src="js/zip.js"></script>
+  <script src="js/analyze.js"></script>
+</head>
+<body>
+  <h1>Binding topology × encoding duration: analysis</h1>
+  <p class="small">Drop the participant <code>.json</code> files saved by the task. Everything is computed in this browser;
+    nothing is uploaded. The same tables come from <code>analysis/analyze_topovwm.py</code>.</p>
+  <div id="drop">Drop data files here, or <input type="file" id="pick" multiple accept=".json"></div>
+  <p id="loaded" class="small">No files loaded</p>
+  <div class="controls">
+    <label><input type="checkbox" id="opt-test"> include test-mode files</label>
+    <label><input type="checkbox" id="opt-pilot"> include pilot sessions</label>
+    <label><input type="checkbox" id="opt-excl" checked> apply pre-registered exclusions</label>
+    <button id="run" disabled>Analyse</button>
+    <button id="dl" disabled>Download tables + figures (.zip)</button>
+    <button id="clear">Clear</button>
+    <span id="status"></span>
+  </div>
+  <div id="results"></div>
+</body>
+</html>
